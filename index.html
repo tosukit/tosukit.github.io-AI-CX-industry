@@ -178,6 +178,78 @@ var t=document.querySelectorAll('.seg button');function show(i){t.forEach(functi
 pt.textContent=d[0]+" intelligence";pd.textContent=d[1];pc.innerHTML='<span class="chip '+(i<2?'ai':'hu')+'">'+d[2]+'</span><span class="chip">'+d[3]+'</span>';pm.style.left=d[4]+'%'}
 t.forEach(function(b){b.onclick=function(){show(+b.dataset.i)}});show(0);
 function open_(s,a){dimg.src=s;dimg.alt=a;dlg.showModal()}
+
+  <script>
+
+var sectorData={
+  health:{
+    title:"Healthcare & social assistance",
+    summary:"AI is likely to act as a clinical and administrative assistant: helping professionals interpret information, reduce paperwork, and coordinate services while people remain responsible for care decisions.",
+    uses:"Clinical image and record analysis; drafting visit notes; scheduling; insurance claims; patient-flow forecasting; and research support.",
+    jobs:"Doctors, nurses, technicians, and administrators may spend less time on documentation and routine information searches, and more time reviewing AI output and handling complex cases.",
+    benefits:"Faster administrative workflows, earlier identification of patterns, improved coordination, and more time for direct patient interaction.",
+    risks:"Incorrect recommendations, biased data, privacy breaches, and overreliance on automated outputs. AI cannot replace professional judgment, consent, or human care.",
+    human:"Clinical accountability, empathy, communication with patients and families, and decisions that require context and ethical judgment."
+  },
+  retail:{
+    title:"Retail trade",
+    summary:"Retailers can use AI to anticipate demand and coordinate operations. The biggest changes may happen behind the scenes in planning, inventory, distribution, and the way stores respond to customer needs.",
+    uses:"Demand forecasting; inventory and replenishment recommendations; product search and recommendations; loss-pattern detection; warehouse planning; and automated checkout support.",
+    jobs:"Some routine stocking, scheduling, and data-entry tasks may become more automated. Store teams may focus more on exceptions, product knowledge, fulfillment problems, and helping shoppers with complicated needs.",
+    benefits:"Fewer stockouts, more efficient distribution, better matching of supply to demand, and quicker identification of operational problems.",
+    risks:"Forecast errors can create shortages or excess inventory. Automated monitoring and scheduling can raise privacy and fairness concerns, while smaller retailers may struggle with cost and implementation.",
+    human:"Relationship-building with customers, judgment during unusual situations, product expertise, negotiation with suppliers, and accountability for store operations."
+  },
+  professional:{
+    title:"Professional & business services",
+    summary:"AI can accelerate information-heavy work across legal services, accounting, engineering, consulting, and administration. It is more likely to reshape many tasks than to perform every part of a professional role independently.",
+    uses:"Drafting and summarizing documents; reviewing contracts; organizing financial records; writing and checking code; analyzing data; preparing research; and supporting design or project planning.",
+    jobs:"Early-career workers may do less first-draft research and routine document preparation. Professionals may spend more time checking outputs, advising clients, solving unfamiliar problems, and managing AI-assisted workflows.",
+    benefits:"Faster first drafts, quicker analysis of large information sets, support for repetitive tasks, and more capacity for review and problem-solving.",
+    risks:"Confident but inaccurate outputs, confidentiality issues, intellectual-property concerns, bias, and reduced opportunities to learn foundational skills if workers rely on AI too early.",
+    human:"Professional accountability, client trust, domain expertise, ethical judgment, creativity, and the ability to recognize when an AI-generated answer is wrong."
+  }
+};
+var sectorButtons=document.querySelectorAll('.sector-tabs [data-sector]');
+function showSector(key){
+  var d=sectorData[key];
+  if(!d)return;
+  sectorButtons.forEach(function(button){
+    var selected=button.dataset.sector===key;
+    button.setAttribute('aria-selected',selected?'true':'false');
+    button.tabIndex=selected?0:-1;
+  });
+  document.getElementById('sector-content').setAttribute('aria-labelledby','sector-tab-'+key);
+  document.getElementById('sector-title').textContent=d.title;
+  document.getElementById('sector-summary').textContent=d.summary;
+  document.getElementById('sector-uses').textContent=d.uses;
+  document.getElementById('sector-jobs').textContent=d.jobs;
+  document.getElementById('sector-benefits').textContent=d.benefits;
+  document.getElementById('sector-risks').textContent=d.risks;
+  document.getElementById('sector-human').textContent=d.human;
+}
+sectorButtons.forEach(function(button,index){
+  button.addEventListener('click',function(){showSector(button.dataset.sector)});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault();
+      var direction=event.key==='ArrowRight'?1:-1;
+      var next=(index+direction+sectorButtons.length)%sectorButtons.length;
+      sectorButtons[next].focus();
+      showSector(sectorButtons[next].dataset.sector);
+    }
+  });
+});
+sectorButtons.forEach(function(button,index){button.tabIndex=index===0?0:-1});
+
+var D=[["Mechanical","Repetitive work such as password resets and payment collection.","AI leads","Where most CX AI works today",8],
+["Analytical","Spotting patterns in customer data to predict why people contact support.","AI leads","Works mostly here too",28],
+["Intuitive","Sensing why a customer is frustrated.","Humans still lead","AI is catching up",68],
+["Empathetic","Calming a customer down. Few people believe an AI understands their frustration.","Humans lead","Hardest for AI to earn trust",92]];
+var t=document.querySelectorAll('.seg button');function show(i){t.forEach(function(b,j){b.setAttribute('aria-selected',i==j)});var d=D[i];
+pt.textContent=d[0]+" intelligence";pd.textContent=d[1];pc.innerHTML='<span class="chip '+(i<2?'ai':'hu')+'">'+d[2]+'</span><span class="chip">'+d[3]+'</span>';pm.style.left=d[4]+'%'}
+t.forEach(function(b){b.onclick=function(){show(+b.dataset.i)}});show(0);
+function open_(s,a){dimg.src=s;dimg.alt=a;dlg.showModal()}
 document.querySelectorAll('figure img').forEach(function(i){i.onclick=function(){open_(i.src,i.alt)}});
 seeint.onclick=function(){open_(int.src,int.alt)};dlg.onclick=function(){dlg.close()};
 </script></body></html>
